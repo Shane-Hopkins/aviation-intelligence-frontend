@@ -334,6 +334,7 @@ export interface ApiListing {
   aircraftType: string | null
   snippet:      string | null
   sellerName:    string | null
+  companyName:   string | null
   contactName:   string | null
   contactEmail:  string | null
   contactPhone:  string | null

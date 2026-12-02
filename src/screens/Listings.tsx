@@ -270,32 +270,55 @@ function ListingDetail({ listing }: { listing: ApiListingDetail | null }) {
         {listing.description && <DescriptionBlock text={listing.description} />}
 
         {/* Contact */}
-        {(listing.sellerName || listing.contactName || listing.contactEmail || listing.contactPhone) && (
+        {(listing.companyName || listing.sellerName || listing.contactName || listing.contactEmail || listing.contactPhone) && (
           <div style={{
-            marginTop: 24, padding: '14px 16px', borderRadius: 8,
+            marginTop: 24, borderRadius: 8,
             background: 'var(--surface-2)', border: '1px solid var(--border)',
+            overflow: 'hidden',
           }}>
-            <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-3)', marginBottom: 10 }}>
-              Contact
-            </div>
-            {(listing.sellerName || listing.contactName) && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', marginBottom: 6 }}>
-                <Icon name="user" size={13} />
-                {listing.contactName ?? listing.sellerName}
+            {/* Company header */}
+            {(listing.companyName || listing.sellerName) && (
+              <div style={{
+                padding: '10px 16px', borderBottom: '1px solid var(--border)',
+                background: 'color-mix(in srgb, var(--accent) 6%, var(--surface-2))',
+              }}>
+                <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-3)', marginBottom: 3 }}>
+                  Seller
+                </div>
+                <div style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--ink)' }}>
+                  {listing.companyName ?? listing.sellerName}
+                </div>
               </div>
             )}
-            {listing.contactEmail && (
-              <a href={`mailto:${listing.contactEmail}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--accent)', textDecoration: 'none', marginBottom: 4 }}>
-                <Icon name="mail" size={13} />
-                {listing.contactEmail}
-              </a>
-            )}
-            {listing.contactPhone && (
-              <a href={`tel:${listing.contactPhone}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--ink-2)', textDecoration: 'none' }}>
-                <Icon name="phone" size={13} />
-                {listing.contactPhone}
-              </a>
-            )}
+            {/* Contact person + details */}
+            <div style={{ padding: '12px 16px' }}>
+              <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-3)', marginBottom: 8 }}>
+                Contact
+              </div>
+              {/* Show person name if different from company */}
+              {(listing.contactName || listing.sellerName) && listing.contactName !== listing.companyName && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', marginBottom: 8 }}>
+                  <Icon name="user" size={13} />
+                  {listing.contactName ?? listing.sellerName}
+                </div>
+              )}
+              {listing.contactEmail ? (
+                <a href={`mailto:${listing.contactEmail}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--accent)', textDecoration: 'none', marginBottom: 6 }}>
+                  <Icon name="mail" size={13} />
+                  {listing.contactEmail}
+                </a>
+              ) : (
+                <div style={{ fontSize: 12, color: 'var(--ink-3)', fontStyle: 'italic', marginBottom: 6 }}>
+                  No email found — contact via listing
+                </div>
+              )}
+              {listing.contactPhone && (
+                <a href={`tel:${listing.contactPhone}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--ink-2)', textDecoration: 'none' }}>
+                  <Icon name="phone" size={13} />
+                  {listing.contactPhone}
+                </a>
+              )}
+            </div>
           </div>
         )}
 
