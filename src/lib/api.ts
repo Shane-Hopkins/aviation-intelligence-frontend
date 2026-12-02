@@ -307,6 +307,10 @@ export interface ApiJob {
   time: string
   publishedAt: string
   snippet: string | null
+  contactName:   string | null
+  contactEmail:  string | null
+  contactPhone:  string | null
+  contactSource: string | null
 }
 
 export interface ApiJobDetail extends ApiJob {
@@ -329,6 +333,11 @@ export interface ApiListing {
   url:          string
   aircraftType: string | null
   snippet:      string | null
+  sellerName:    string | null
+  contactName:   string | null
+  contactEmail:  string | null
+  contactPhone:  string | null
+  contactSource: string | null
 }
 
 export interface ApiListingDetail extends ApiListing {

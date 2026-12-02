@@ -139,6 +139,36 @@ function JobDetail({ job }: { job: ApiJobDetail | null }) {
           </p>
         )}
 
+        {/* Contact */}
+        {(job.contactName || job.contactEmail || job.contactPhone) && (
+          <div style={{
+            marginTop: 24, padding: '14px 16px', borderRadius: 8,
+            background: 'var(--surface-2)', border: '1px solid var(--border)',
+          }}>
+            <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-3)', marginBottom: 10 }}>
+              Contact
+            </div>
+            {job.contactName && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', marginBottom: 6 }}>
+                <Icon name="user" size={13} />
+                {job.contactName}
+              </div>
+            )}
+            {job.contactEmail && (
+              <a href={`mailto:${job.contactEmail}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--accent)', textDecoration: 'none', marginBottom: 4 }}>
+                <Icon name="mail" size={13} />
+                {job.contactEmail}
+              </a>
+            )}
+            {job.contactPhone && (
+              <a href={`tel:${job.contactPhone}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--ink-2)', textDecoration: 'none' }}>
+                <Icon name="phone" size={13} />
+                {job.contactPhone}
+              </a>
+            )}
+          </div>
+        )}
+
         <a
           href={job.url}
           target="_blank"

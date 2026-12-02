@@ -58,6 +58,12 @@ export default function Icon({ name, size = 16, stroke = 1.6, className }: IconP
       return <svg {...p}><path d="M3 11h18M9 11V7M9 7H5M9 7h8"/><path d="M15 11v3a3 3 0 0 1-3 3h0a3 3 0 0 1-3-3v-3"/><path d="M12 17v2M10 19h4"/><circle cx="18" cy="8" r="1"/></svg>
     case 'tag':
       return <svg {...p}><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    case 'user':
+      return <svg {...p}><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    case 'mail':
+      return <svg {...p}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+    case 'phone':
+      return <svg {...p}><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg>
     default:
       return null
   }

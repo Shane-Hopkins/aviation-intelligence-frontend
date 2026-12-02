@@ -269,8 +269,38 @@ function ListingDetail({ listing }: { listing: ApiListingDetail | null }) {
         {/* Description */}
         {listing.description && <DescriptionBlock text={listing.description} />}
 
+        {/* Contact */}
+        {(listing.sellerName || listing.contactName || listing.contactEmail || listing.contactPhone) && (
+          <div style={{
+            marginTop: 24, padding: '14px 16px', borderRadius: 8,
+            background: 'var(--surface-2)', border: '1px solid var(--border)',
+          }}>
+            <div style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-3)', marginBottom: 10 }}>
+              Contact
+            </div>
+            {(listing.sellerName || listing.contactName) && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 600, color: 'var(--ink)', marginBottom: 6 }}>
+                <Icon name="user" size={13} />
+                {listing.contactName ?? listing.sellerName}
+              </div>
+            )}
+            {listing.contactEmail && (
+              <a href={`mailto:${listing.contactEmail}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--accent)', textDecoration: 'none', marginBottom: 4 }}>
+                <Icon name="mail" size={13} />
+                {listing.contactEmail}
+              </a>
+            )}
+            {listing.contactPhone && (
+              <a href={`tel:${listing.contactPhone}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'var(--ink-2)', textDecoration: 'none' }}>
+                <Icon name="phone" size={13} />
+                {listing.contactPhone}
+              </a>
+            )}
+          </div>
+        )}
+
         {/* CTA */}
-        <a
+        <
           href={listing.url}
           target="_blank"
           rel="noopener noreferrer"
