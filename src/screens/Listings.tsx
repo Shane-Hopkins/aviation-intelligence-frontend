@@ -300,7 +300,7 @@ function ListingDetail({ listing }: { listing: ApiListingDetail | null }) {
         )}
 
         {/* CTA */}
-        <
+        <a
           href={listing.url}
           target="_blank"
           rel="noopener noreferrer"
