@@ -98,26 +98,45 @@ function ListingCard({ listing, active, onClick }: {
 // Image gallery
 // ---------------------------------------------------------------------------
 function ImageGallery({ images, imageUrl }: { images: string[]; imageUrl: string | null }) {
-  const [active, setActive] = useState(0)
   const all = images.length > 0 ? images : (imageUrl ? [imageUrl] : [])
+  const [active, setActive] = useState(0)
+  const [errored, setErrored] = useState<Set<number>>(new Set())
+
   if (all.length === 0) return null
+
+  // Find the first non-errored index to display
+  const displayIndex = errored.has(active)
+    ? all.findIndex((_, i) => !errored.has(i))
+    : active
+  if (displayIndex === -1) return null  // all images errored
+
+  function markErrored(i: number) {
+    setErrored(prev => {
+      const next = new Set(prev)
+      next.add(i)
+      return next
+    })
+  }
+
+  const visibleThumbs = all.map((src, i) => ({ src, i })).filter(({ i }) => !errored.has(i))
 
   return (
     <div style={{ padding: '20px 30px 0' }}>
       <img
-        src={all[active]}
+        key={all[displayIndex]}
+        src={all[displayIndex]}
         alt=""
         style={{ width: '100%', maxHeight: 240, objectFit: 'cover', borderRadius: 8, display: 'block' }}
-        onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
+        onError={() => markErrored(displayIndex)}
       />
-      {all.length > 1 && (
+      {visibleThumbs.length > 1 && (
         <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
-          {all.map((src, i) => (
+          {visibleThumbs.map(({ src, i }) => (
             <button
               key={i}
               onClick={() => setActive(i)}
               style={{
-                width: 52, height: 36, padding: 0, border: `2px solid ${i === active ? 'var(--accent)' : 'var(--border)'}`,
+                width: 52, height: 36, padding: 0, border: `2px solid ${i === displayIndex ? 'var(--accent)' : 'var(--border)'}`,
                 borderRadius: 4, overflow: 'hidden', cursor: 'pointer', background: 'none', flexShrink: 0,
               }}
             >
@@ -125,7 +144,7 @@ function ImageGallery({ images, imageUrl }: { images: string[]; imageUrl: string
                 src={src}
                 alt=""
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
+                onError={() => markErrored(i)}
               />
             </button>
           ))}
