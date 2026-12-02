@@ -185,6 +185,7 @@ function DescriptionLines({ text }: { text: string }) {
 // ListingDetail
 // ---------------------------------------------------------------------------
 function ListingDetail({ listing }: { listing: ApiListingDetail | null }) {
+  const [showJson, setShowJson] = useState(false)
   if (!listing) {
     return (
       <div className="press-detail-empty">
@@ -211,7 +212,7 @@ function ListingDetail({ listing }: { listing: ApiListingDetail | null }) {
     <div className="press-detail">
       <ImageGallery images={listing.images ?? []} imageUrl={listing.imageUrl} />
       <div className="press-detail-body">
-        {/* Type + location tags */}
+        {/* Type + location tags + JSON toggle */}
         <div className="press-detail-tags">
           {listing.aircraftType && (
             <span style={{
@@ -230,7 +231,31 @@ function ListingDetail({ listing }: { listing: ApiListingDetail | null }) {
               {listing.location}
             </span>
           )}
+          <button
+            onClick={() => setShowJson(v => !v)}
+            style={{
+              marginLeft: 'auto', fontSize: 10, fontWeight: 700, letterSpacing: '0.06em',
+              color: showJson ? 'var(--accent)' : 'var(--ink-3)',
+              background: showJson ? 'var(--accent-tint)' : 'var(--surface-2)',
+              border: `1px solid ${showJson ? 'var(--accent)' : 'var(--border)'}`,
+              borderRadius: 4, padding: '3px 8px', cursor: 'pointer', fontFamily: 'IBM Plex Mono, monospace',
+            }}
+          >
+            {'{ }'}
+          </button>
         </div>
+
+        {/* JSON payload panel */}
+        {showJson && (
+          <div style={{
+            marginTop: 12, borderRadius: 6, background: 'var(--surface-2)',
+            border: '1px solid var(--border)', overflow: 'auto', maxHeight: 400,
+          }}>
+            <pre style={{ margin: 0, padding: '12px 14px', fontSize: 11, lineHeight: 1.6, color: 'var(--ink-2)', fontFamily: 'IBM Plex Mono, monospace', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
+              {JSON.stringify(listing, null, 2)}
+            </pre>
+          </div>
+        )}
 
         {/* Title */}
         <div className="press-detail-headline">{listing.title}</div>
