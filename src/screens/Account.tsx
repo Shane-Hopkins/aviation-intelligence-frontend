@@ -272,11 +272,20 @@ export default function Account() {
   "source": "avbuyer",
   "headline": "2024 Airbus H125",
   "make": "Airbus", "model": "H125",
-  "year": "2024", "totalTime": "120",
+  "year": "2024", "serialNumber": "10234",
+  "registration": "N123AB",
+  "totalTime": "120",
   "price": "USD 2,950,000",
   "location": "United States",
   "aircraftType": "turbine-single",
   "url": "https://www.avbuyer.com/...",
+  "imageUrl": "https://aviation-intel.duckdns.org/images/...",
+  "images": ["https://...photo1.jpg", "https://...photo2.jpg"],
+  "sellerName": "Pacific AirHub",
+  "companyName": "Pacific AirHub Aircraft Sales",
+  "contactName": "John Smith",
+  "contactEmail": "john@pacificairhub.com",
+  "contactPhone": "+1 555 123 4567",
   "publishedAt": "2026-11-20T09:00:00.000Z"
 }`}</pre>
                   </div>
